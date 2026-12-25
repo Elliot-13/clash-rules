@@ -2,20 +2,18 @@
 
 个人 Clash / mihomo 规则库（自用）。包含两部分：
 
-1. **自建规则（14 个文件）**：从旁路由现用配置 `clash-smart-fixed-217.yaml`（2026-12-24 版）的 95 条内联规则中
+1. **自建规则（12 个文件）**：从旁路由现用配置 `clash-smart-fixed-217.yaml`（2026-12-24 版）的 95 条内联规则中
    抽取 93 条（另 2 条 `GEOIP,CN,DIRECT,no-resolve`、`MATCH,兜底` 留配置），按「目标策略组」归类；
 2. **上游收录（26 个文件）**：2026-12-25 取自 `liandu2024/clash` 的 `list/` 与 `blackmatrix7/ios_rule_script`
    的 `rule/Clash/`，补齐 AI、游戏、流媒体、工具等分类，已统一转成 mihomo `classical + yaml`。
 
 > 规则集里已有的大表（AdBlock、China、Google mrs 等）不在此库，仍走原来源。
 
-## 文件清单（自建：按现用 yaml 抽取）## 文件清单
+## 文件清单（自建：按现用 yaml 抽取）
 
 | 文件 | 条数 | behavior / format | 规则写法（目标组） |
 |---|---:|---|---|
-| `rules/ai-custom.yaml` | 3 | classical / yaml | `RULE-SET,AI-Custom,AI-ChatGPT`（或你的 `AI` 组） |
-| `rules/ai-domains.yaml` | 11 | classical / yaml | `RULE-SET,AI-Domains,AI-ChatGPT` |
-| `rules/ai-claude-extra.yaml` | 2 | classical / yaml | `RULE-SET,AI-Claude-Extra,AI-Claude` |
+| `rules/ai-custom.yaml` | 3 | classical / yaml | `RULE-SET,AI-Custom,AI`（旧双组配置可分别写 `AI-ChatGPT`/`AI-Claude`） |
 | `rules/github.yaml` | 9 | classical / yaml | `RULE-SET,GitHub-Custom,GitHub` |
 | `rules/game-amazon.yaml` | 2 | classical / yaml | `RULE-SET,Amazon-Game,游戏` |
 | `rules/streaming-fast.yaml` | 1 | classical / yaml | `RULE-SET,Fast-Custom,流媒体` |
@@ -30,12 +28,12 @@
 
 ## 内容说明
 
-- **AI**：`ai-custom.yaml` 是规则集没覆盖到的 3 条 Meta 域名；`ai-domains.yaml` 是其余显式 AI 域名
-  （meta.ai、llama.com、poe.com、openrouter.ai、huggingface.co、cursor、mistral 等）；`x.ai` / `x.com` 单列在 `ai-claude-extra.yaml`。
+- **AI**：只保留 `ai-custom.yaml` 的 3 条 Meta 系域名（metademolab.com、atmeta.com、auth.meta.com）。原 `ai-domains.yaml` / `ai-claude-extra.yaml` 已删除——AI 组只收「有区域限制的闭源模型提供商」，`meta.ai` 等已由 geosite `meta-ai.mrs` 覆盖，`x.ai` 由 `xai.mrs` 覆盖，`x.com` 不走 AI 组，`poe.com` / `openrouter.ai` / `huggingface.co` / `hf.co` / `cursor*` / `mistral.ai` 不再进 AI 组。
 - **direct-cn.yaml**：抖音/字节/快手/微信 DNS/16dota/bce 等显式直连域名（防止被误代理或首帧卡顿）。
 - **direct-sub.yaml / direct-ip.yaml**：机场面板与订阅域名、破晓订阅服务器 IP（保持直连，避免订阅更新走代理）。
 - **reject-trackers.yaml**：Facebook 追踪、Sentry、字节日志/埋点、腾讯 FUND、app-measurement 等显式拒绝域名。
 - **webrtc-stun.yaml**：STUN/TURN 端口拒绝，防硬编码 IP 的 WebRTC 泄露真实 IP。
+- **fcm-push.yaml**：FCM/Google 推送端口+域名，旁路由与手机侧用；不用 FCM 的机器（如 PC）可不接。
 - **private-ip.yaml**：内网/链路本地/组播地址段直连。
 
 
@@ -84,8 +82,6 @@
 ```yaml
 rule-providers:
   AI-Custom:        {type: http, behavior: classical, format: yaml, interval: 86400, url: "https://raw.githubusercontent.com/Elliot-13/clash-rules/main/rules/ai-custom.yaml"}
-  AI-Domains:       {type: http, behavior: classical, format: yaml, interval: 86400, url: "https://raw.githubusercontent.com/Elliot-13/clash-rules/main/rules/ai-domains.yaml"}
-  AI-Claude-Extra:  {type: http, behavior: classical, format: yaml, interval: 86400, url: "https://raw.githubusercontent.com/Elliot-13/clash-rules/main/rules/ai-claude-extra.yaml"}
   GitHub-Custom:    {type: http, behavior: classical, format: yaml, interval: 86400, url: "https://raw.githubusercontent.com/Elliot-13/clash-rules/main/rules/github.yaml"}
   Amazon-Game:      {type: http, behavior: classical, format: yaml, interval: 86400, url: "https://raw.githubusercontent.com/Elliot-13/clash-rules/main/rules/game-amazon.yaml"}
   Fast-Custom:      {type: http, behavior: classical, format: yaml, interval: 86400, url: "https://raw.githubusercontent.com/Elliot-13/clash-rules/main/rules/streaming-fast.yaml"}
@@ -111,9 +107,7 @@ rules:
   - RULE-SET,Private-IP,DIRECT,no-resolve
   - RULE-SET,WebRTC-STUN,REJECT
   - RULE-SET,FCM-Push,<你的 FCM 推送组>
-  - RULE-SET,AI-Custom,AI-ChatGPT
-  - RULE-SET,AI-Domains,AI-ChatGPT
-  - RULE-SET,AI-Claude-Extra,AI-Claude
+  - RULE-SET,AI-Custom,AI
   - RULE-SET,GitHub-Custom,GitHub
   - RULE-SET,Amazon-Game,游戏
   - RULE-SET,Fast-Custom,流媒体
@@ -125,7 +119,7 @@ rules:
 ## 注意
 
 - 这些文件是 **rule-provider** 格式（`payload:` 列表，条目里不带目标策略组）；目标组由 `RULE-SET,<名>,<目标>` 决定。
-  `ai-custom.yaml` 在旧配置里被挂在名为 `AI` 的组，按你的实际组名改即可。
+  `ai-custom.yaml` 在旧双组配置里曾挂 `AI-ChatGPT`；现在统一建议挂单 `AI` 组。
 - `direct-ip.yaml`、`private-ip.yaml` 用 `behavior: ipcidr`；其余用 `classical + yaml`（与现用配置一致）。
 - 若 raw.githubusercontent.com 拉不动，可把 URL 换成 jsDelivr 镜像：
   `https://cdn.jsdelivr.net/gh/Elliot-13/clash-rules@main/rules/<文件名>`。

@@ -1,0 +1,7 @@
+payload:
+  - DST-PORT,5228
+  - DST-PORT,5229
+  - DST-PORT,5230
+  - DOMAIN-KEYWORD,mtalk
+  - DOMAIN-SUFFIX,fcm.googleapis.com
+  - DOMAIN,android.clients.google.com

@@ -1,0 +1,24 @@
+payload:
+  - DOMAIN-SUFFIX,bce.baidu.com
+  - DOMAIN-SUFFIX,douyin.com
+  - DOMAIN-SUFFIX,douyinvod.com
+  - DOMAIN-SUFFIX,douyincdn.com
+  - DOMAIN-SUFFIX,douyinpic.com
+  - DOMAIN-SUFFIX,bytecdntp.com
+  - DOMAIN-SUFFIX,byteimg.com
+  - DOMAIN-SUFFIX,bytecdn.cn
+  - DOMAIN-SUFFIX,ibytedtos.com
+  - DOMAIN,i.snssdk.com
+  - DOMAIN,is.snssdk.com
+  - DOMAIN,ib.snssdk.com
+  - DOMAIN,ic.snssdk.com
+  - DOMAIN,gecko.snssdk.com
+  - DOMAIN,p3-tt.byteimg.com
+  - DOMAIN,i18n-pglstatp.com
+  - DOMAIN-SUFFIX,tnc3-bjlgy.snssdk.com
+  - DOMAIN-SUFFIX,tnc3-alisc1.snssdk.com
+  - DOMAIN-SUFFIX,tnc3-aliec2.snssdk.com
+  - DOMAIN-SUFFIX,kwai.com
+  - DOMAIN-SUFFIX,dns.weixin.qq.com
+  - DOMAIN-SUFFIX,16dota.com
+  - DOMAIN-SUFFIX,16dota.com.cn

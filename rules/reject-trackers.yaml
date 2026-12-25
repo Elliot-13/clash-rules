@@ -1,0 +1,12 @@
+payload:
+  - DOMAIN-SUFFIX,connect.facebook.net
+  - DOMAIN-SUFFIX,graph.facebook.com
+  - DOMAIN-SUFFIX,rtlog.snssdk.com
+  - DOMAIN-SUFFIX,arms-retcode.aliyuncs.com
+  - DOMAIN,o0.ingest.sentry.io
+  - DOMAIN-SUFFIX,ingest.sentry.io
+  - DOMAIN-SUFFIX,sentry.io
+  - DOMAIN-SUFFIX,fundata.3g.qq.com
+  - DOMAIN-SUFFIX,applog.snssdk.com
+  - DOMAIN-SUFFIX,log.snssdk.com
+  - DOMAIN-SUFFIX,app-measurement.com

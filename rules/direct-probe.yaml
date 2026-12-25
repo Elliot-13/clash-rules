@@ -1,0 +1,4 @@
+payload:
+  - DOMAIN,connectivitycheck.gstatic.com
+  - DOMAIN,connectivitycheck.android.com
+  - DOMAIN-SUFFIX,captive.apple.com

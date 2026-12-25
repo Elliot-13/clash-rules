@@ -1,12 +1,15 @@
 # clash-rules
 
-个人 Clash / mihomo 规则库（自用）。全部内容从现用旁路由配置 `clash-smart-fixed-217.yaml`（2026-12-24 版）
-的 **内联规则**抽取整理：95 条内联规则中 93 条可 provider 化，按「目标策略组」分组；
-剩下的 `GEOIP,CN,DIRECT,no-resolve` 与 `MATCH,兜底` 无法做成 rule-provider，仍留在配置里。
+个人 Clash / mihomo 规则库（自用）。包含两部分：
 
-> 规则集里已有的大表（AdBlock、China、GitHub 等 mrs/text 规则集）不在此库，仍走原来源。
+1. **自建规则（14 个文件）**：从旁路由现用配置 `clash-smart-fixed-217.yaml`（2026-12-24 版）的 95 条内联规则中
+   抽取 93 条（另 2 条 `GEOIP,CN,DIRECT,no-resolve`、`MATCH,兜底` 留配置），按「目标策略组」归类；
+2. **上游收录（26 个文件）**：2026-12-25 取自 `liandu2024/clash` 的 `list/` 与 `blackmatrix7/ios_rule_script`
+   的 `rule/Clash/`，补齐 AI、游戏、流媒体、工具等分类，已统一转成 mihomo `classical + yaml`。
 
-## 文件清单
+> 规则集里已有的大表（AdBlock、China、Google mrs 等）不在此库，仍走原来源。
+
+## 文件清单（自建：按现用 yaml 抽取）## 文件清单
 
 | 文件 | 条数 | behavior / format | 规则写法（目标组） |
 |---|---:|---|---|
@@ -34,6 +37,47 @@
 - **reject-trackers.yaml**：Facebook 追踪、Sentry、字节日志/埋点、腾讯 FUND、app-measurement 等显式拒绝域名。
 - **webrtc-stun.yaml**：STUN/TURN 端口拒绝，防硬编码 IP 的 WebRTC 泄露真实 IP。
 - **private-ip.yaml**：内网/链路本地/组播地址段直连。
+
+
+## 上游收录（liandu2024/clash + blackmatrix7/ios_rule_script，2026-12-25 快照）
+
+全部为 `behavior: classical` / `format: yaml`（`payload:` 列表）；来源路径与建议目标如下：
+
+| 文件 | 条数 | 来源 | 建议目标 |
+|---|---:|---|---|
+| `rules/ai-liandu.yaml` | 62 | liandu2024/clash list/ 合并：AI, AI2, AppleAI, ChatGPT, Claude, Copilot, Gemini, Grok, MetaAi, Perplexity | `AI 组` |
+| `rules/reject-block.yaml` | 4 | liandu2024/clash list/Block.list | `REJECT` |
+| `rules/direct-liandu.yaml` | 577 | liandu2024/clash list/Direct.list | `DIRECT` |
+| `rules/proxy-liandu.yaml` | 296 | liandu2024/clash list/Proxy.list | `兜底` |
+| `rules/streaming-crunchyroll.yaml` | 3 | liandu2024/clash list/Crunchyroll.list | `流媒体` |
+| `rules/streaming-popcorn.yaml` | 1 | liandu2024/clash list/Popcorn.list | `流媒体` |
+| `rules/streaming-youtube.yaml` | 1 | liandu2024/clash list/YouTube.list | `兜底 / YouTube` |
+| `rules/crypto-liandu.yaml` | 21 | liandu2024/clash list/Crypto.list | `Crypto` |
+| `rules/game-cs2.yaml` | 619 | liandu2024/clash list/CS2.list | `游戏` |
+| `rules/apple-liandu.yaml` | 11 | liandu2024/clash list/Apple.list | `Apple` |
+| `rules/check-liandu.yaml` | 60 | liandu2024/clash list/Check.list | `兜底` |
+| `rules/302-liandu.yaml` | 1 | liandu2024/clash list/302.list | `兜底` |
+| `rules/ai-anthropic.yaml` | 3 | blackmatrix7 rule/Clash/Anthropic/Anthropic.list | `AI 组` |
+| `rules/ai-openai.yaml` | 35 | blackmatrix7 rule/Clash/OpenAI/OpenAI.list | `AI 组` |
+| `rules/ai-gemini.yaml` | 13 | blackmatrix7 rule/Clash/Gemini/Gemini.list | `AI 组` |
+| `rules/ai-copilot.yaml` | 51 | blackmatrix7 rule/Clash/Copilot/Copilot.list | `AI 组` |
+| `rules/ai-bard.yaml` | 10 | blackmatrix7 rule/Clash/BardAI/BardAI.list | `AI 组` |
+| `rules/ai-civitai.yaml` | 1 | blackmatrix7 rule/Clash/Civitai/Civitai.list | `AI 组` |
+| `rules/game-epic.yaml` | 15 | blackmatrix7 rule/Clash/Epic/Epic.list | `游戏` |
+| `rules/game-ea.yaml` | 165 | blackmatrix7 rule/Clash/EA/EA.list | `游戏` |
+| `rules/game-blizzard.yaml` | 62 | blackmatrix7 rule/Clash/Blizzard/Blizzard.list | `游戏` |
+| `rules/game-ubi.yaml` | 5 | blackmatrix7 rule/Clash/UBI/UBI.list | `游戏` |
+| `rules/game-playstation.yaml` | 4 | blackmatrix7 rule/Clash/PlayStation/PlayStation.list | `游戏` |
+| `rules/game-nintendo.yaml` | 126 | blackmatrix7 rule/Clash/Nintendo/Nintendo.list | `游戏` |
+| `rules/global-bm7.yaml` | 35278 | blackmatrix7 rule/Clash/Global/Global.list | `兜底` |
+| `rules/nvidia-bm7.yaml` | 62 | blackmatrix7 rule/Clash/Nvidia/Nvidia.list | `兜底` |
+
+说明：
+- `rules/ai-liandu.yaml` 合并了 liandu2024 的 10 个 AI 列表并去重（原 ChatGPT/Claude/Copilot/Gemini/Grok/MetaAi/Perplexity/AppleAI 等）；blackmatrix7 的 AI 分类单列成 `ai-anthropic/openai/gemini/copilot/bard/civitai.yaml`，可按需选用其中一套或合在一起。
+- `rules/global-bm7.yaml` 是 blackmatrix7 的 Global 全量列表（35,278 条，约 1.1 MB）；若嫌内存/体积大，可不用或改回上游 URL。
+- `ai-copilot.yaml` / `ai-openai.yaml` 含少量 `IP-ASN` 行（mihomo `classical` 支持；需内核有 ASN/GeoIP 数据库）。
+- 更新方法：按上表来源路径重新拉取 `.list`，去掉空行/注释后逐行塞进 `payload:`（重名去重）覆盖同名文件即可。
+- 本库所有文件均不含订阅链接、token 或内网 IP。
 
 ## 用法
 

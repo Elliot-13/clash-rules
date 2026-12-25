@@ -1,0 +1,4 @@
+payload:
+  - DOMAIN-SUFFIX,metademolab.com
+  - DOMAIN-SUFFIX,atmeta.com
+  - DOMAIN,auth.meta.com
